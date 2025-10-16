@@ -1,0 +1,49 @@
+<%- include("partials/head", { title: "Quản trị hệ thống - QuizGen", user }) %>
+
+<h2 class="text-center mb-4">👑 Trang Quản Trị</h2>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3 shadow-sm">
+      <h5>👥 Danh sách người dùng</h5>
+      <% if (users.length > 0) { %>
+        <ul class="list-group">
+          <% users.forEach(u => { %>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><%= u.username %> (<%= u.role %>)</span>
+              <% if (u.role !== 'admin') { %>
+                <form action="/admin/deleteUser/<%= u._id %>" method="POST">
+                  <button class="btn btn-danger btn-sm">Xóa</button>
+                </form>
+              <% } %>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>Chưa có người dùng nào.</p>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card p-3 shadow-sm">
+      <h5>📘 Danh sách Quiz</h5>
+      <% if (quizzes.length > 0) { %>
+        <ul class="list-group">
+          <% quizzes.forEach(q => { %>
+            <li class="list-group-item d-flex justify-content-between">
+              <span><%= q.topic %> (<%= q.subject %>)</span>
+              <form action="/admin/deleteQuiz/<%= q._id %>" method="POST">
+                <button class="btn btn-danger btn-sm">Xóa</button>
+              </form>
+            </li>
+          <% }) %>
+        </ul>
+      <% } else { %>
+        <p>Chưa có quiz nào.</p>
+      <% } %>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,43 @@
+<%- include("partials/head", { title: "Trang chủ - QuizGen", user }) %>
+
+<h1 class="text-center mb-4">🎓 QuizGen Demo</h1>
+
+<% if (user) { %>
+  <div class="card p-4 shadow-sm">
+    <h4 class="mb-3">Tạo quiz mới</h4>
+    <form action="/api/quiz/generate" method="POST">
+      <div class="mb-3">
+        <label>Chủ đề</label>
+        <input class="form-control" name="topic" placeholder="VD: Phép cộng, Địa lý VN..." required>
+      </div>
+      <div class="mb-3">
+        <label>Môn học</label>
+        <select name="subject" class="form-select">
+          <option>Toán</option><option>Văn</option><option>Anh</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label>Lớp</label>
+        <select name="grade" class="form-select">
+          <% for (let i = 1; i <= 5; i++) { %>
+            <option><%= i %></option>
+          <% } %>
+        </select>
+      </div>
+      <button class="btn btn-primary w-100">✨ Generate Quiz</button>
+    </form>
+  </div>
+  <% if (user.role === 'admin') { %>
+    <div class="text-center mt-4">
+      <a href="/admin" class="btn btn-warning">👑 Quản trị hệ thống</a>
+    </div>
+  <% } %>
+<% } else { %>
+  <div class="text-center">
+    <p>Bạn cần đăng nhập để tạo quiz.</p>
+    <a href="/api/auth/login" class="btn btn-success me-2">Đăng nhập</a>
+    <a href="/api/auth/register" class="btn btn-secondary">Đăng ký</a>
+  </div>
+<% } %>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,21 @@
+<%- include("partials/head", { title: quiz.topic + ' - QuizGen' }) %>
+
+<div id="timer">15</div>
+<script src="/scripts/timer.js"></script>
+
+<h2 class="mb-4 text-center"><%= quiz.topic %></h2>
+<form>
+  <% quiz.questions.forEach((q, i) => { %>
+    <div class="card mb-3 p-3 shadow-sm">
+      <p><strong>Câu <%= i + 1 %>:</strong> <%= q.question %></p>
+      <% q.options.forEach(opt => { %>
+        <div>
+          <input type="radio" name="q<%= i %>" value="<%= opt %>">
+          <%= opt %>
+        </div>
+      <% }) %>
+    </div>
+  <% }) %>
+</form>
+
+<%- include("partials/footer") %>

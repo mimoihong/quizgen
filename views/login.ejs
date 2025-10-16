@@ -1,0 +1,30 @@
+<%- include("partials/head", { title: "Đăng nhập - QuizGen", user }) %>
+
+<div class="card mx-auto shadow-sm p-4" style="max-width:400px;">
+  <h3 class="mb-3 text-center">Đăng nhập</h3>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+  <% } %>
+
+  <form method="POST" action="/api/auth/login">
+    <div class="mb-3">
+      <label for="username" class="form-label">Tên đăng nhập</label>
+      <input type="text" class="form-control" id="username" name="username" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Mật khẩu</label>
+      <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+  </form>
+
+  <div class="text-center mt-3">
+    Chưa có tài khoản? <a href="/api/auth/register" class="text-decoration-none">Đăng ký</a><br>
+    <a href="#" class="text-decoration-none">Quên mật khẩu?</a>
+  </div>
+</div>
+
+<%- include("partials/footer") %>
